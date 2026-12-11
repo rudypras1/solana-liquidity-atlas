@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana Liquidity Atlas — Long-Tail Market Analytics</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="styles.css"></head>
+<body><header><div class="brand"><img src="assets/logo.svg" alt=""><div><strong>Solana Liquidity Atlas</strong><span data-i18n="tagline">Long-tail market analytics</span></div></div>
+<div class="actions"><span id="apiMode" class="pill">CoinGecko</span><button id="langToggle" class="ghost">EN / ID</button></div></header>
+<main><section class="hero"><p class="eyebrow">ANALYTICS · DATA & MEDIA · SOLANA · COINGECKO</p>
+<h1 data-i18n="hero">Map the long tail before the market moves.</h1>
+<p class="lede" data-i18n="lede">Explore Solana-ecosystem cohorts by trading activity, volatility, and ATH drawdown. Every tile and ranking is computed from live CoinGecko market data — missing values stay missing.</p>
+<div class="controls"><input id="query" data-i18n-ph="search" placeholder="Search name or symbol…">
+<select id="cohort"><option value="all">All cohorts</option><option value="large">Large ≥ $1B</option><option value="mid">Mid $100M–$1B</option><option value="small">Small $10M–$100M</option><option value="micro">Micro &lt; $10M</option></select>
+<label><span data-i18n="minActivity">Min volume/mcap</span><input id="minActivity" type="number" min="0" step="0.01" placeholder="0.05"></label>
+<label><span data-i18n="maxDrawdown">Drawdown floor %</span><input id="drawdownFloor" type="number" max="0" step="5" placeholder="-90"></label>
+<select id="sort"><option value="marketCap">Sort: market cap</option><option value="volumeMcap">Sort: volume/mcap</option><option value="volatility">Sort: volatility</option><option value="volume24h">Sort: 24h volume</option><option value="athDrawdown">Sort: closest to ATH</option></select>
+<label><input id="excludeStable" type="checkbox" checked> <span data-i18n="excludeStable">Exclude stablecoins</span></label><button id="refresh" data-i18n="refresh">Refresh data</button></div>
+<p class="note" data-i18n="note">Read-only analytics. No wallet, trading, swaps, or transactions. Volume/market-cap is an activity proxy, not pool reserve liquidity.</p></section>
+<section id="status" class="status">Loading Solana ecosystem data from CoinGecko…</section>
+<section id="insights" class="cards"></section>
+<section class="panel"><div class="panel-head"><div><h2 data-i18n="heatmap">Cohort heatmap</h2><p data-i18n="heatmapHelp">Tile size follows market cap. Color follows 24h change; labels show volume/mcap activity.</p></div>
+<div class="export"><button id="exportCsv" class="ghost">Export CSV</button><button id="exportJson" class="ghost">Export JSON</button></div></div>
+<div id="heatmap" class="heatmap"></div><div class="legend"><span class="down"></span><span data-i18n="down">24h down</span><span class="flat"></span><span data-i18n="flat">flat / missing</span><span class="up"></span><span data-i18n="up">24h up</span></div></section>
+<section class="panel"><h2 data-i18n="ranking">Ranked market table</h2><div class="table-wrap"><table><thead><tr>
+<th>#</th><th data-i18n="token">Token</th><th data-i18n="cohort">Cohort</th><th data-i18n="price">Price</th><th>Market cap</th><th data-i18n="volume">24h volume</th><th>Vol/mcap</th><th>24h</th><th>7d</th><th data-i18n="volatility">Volatility</th><th>ATH drawdown</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel method"><h2 data-i18n="method">Method & limits</h2><p data-i18n="methodText">Universe: top 250 CoinGecko Solana-ecosystem markets by market cap. Cohorts are market-cap bands. Volatility is the root-mean-square of available 24h and 7d percentage moves. ATH drawdown compares current price with CoinGecko ATH. This is market analytics, not financial advice, a contract audit, or a holder-distribution check.</p></section>
+</main><footer>Data: CoinGecko API · Solana Liquidity Atlas · <span id="updated"></span></footer>
+<script src="analytics.js"></script><script src="app.js"></script></body></html>

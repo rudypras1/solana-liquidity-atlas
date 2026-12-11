@@ -1,0 +1,1 @@
+{"name":"solana-liquidity-atlas","version":"1.0.0","private":true,"license":"MIT","description":"Long-tail Solana market analytics powered by the CoinGecko API.","engines":{"node":">=18"},"scripts":{"start":"node server.mjs","test":"node --test test/analytics.test.mjs && node test/smoke.mjs","smoke:live":"node test/live-smoke.mjs"}}

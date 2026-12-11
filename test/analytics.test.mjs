@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createRequire} from 'node:module';const A=createRequire(import.meta.url)('../analytics.js');
+const rows=[{id:'a',name:'Alpha',symbol:'alp',market_cap:2e9,total_volume:2e8,current_price:50,ath:100,price_change_percentage_24h_in_currency:3,price_change_percentage_7d_in_currency:-4},{id:'b',name:'Beta',symbol:'bet',market_cap:5e6,total_volume:null,current_price:1,ath:null,price_change_percentage_24h_in_currency:-10}].map(A.enrich);
+test('cohorts and derived metrics',()=>{assert.equal(rows[0].cohort,'large');assert.equal(rows[1].cohort,'micro');assert.equal(rows[0].volumeMcap,.1);assert.equal(rows[0].athDrawdown,-50);assert.ok(Math.abs(rows[0].volatility-Math.sqrt(12.5))<1e-9);});
+test('missing data stays missing',()=>{assert.equal(rows[1].volumeMcap,null);assert.equal(rows[1].athDrawdown,null);const s=A.summarize(rows);assert.equal(s.missingVolumeMcap,1);assert.equal(s.missingDrawdown,1);});
+test('filters sort export',()=>{assert.deepEqual(A.filterRows(rows,{cohort:'large'}).map(r=>r.id),['a']);assert.equal(A.sortRows(rows,'volatility')[0].id,'b');assert.match(A.toCsv(rows),/Alpha/);});
